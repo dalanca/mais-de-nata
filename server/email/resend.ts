@@ -14,6 +14,10 @@ export const EMAIL_FROM =
 export const EMAIL_REPLY_TO =
   'orders@maisdenata.com'
 
+export const WHOLESALE_ORDER_BCC_EMAIL =
+  process.env.WHOLESALE_ORDER_BCC_EMAIL ||
+  'orders@maisdenata.com'
+
 export const ADMIN_NOTIFICATION_EMAIL =
   process.env.ADMIN_NOTIFICATION_EMAIL ||
   'admin@maisdenata.com'

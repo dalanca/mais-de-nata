@@ -7,6 +7,7 @@ import {
   EMAIL_FROM,
   EMAIL_REPLY_TO,
   ADMIN_NOTIFICATION_EMAIL,
+  WHOLESALE_ORDER_BCC_EMAIL,
 } from '../server/email/resend.js'
 
 import {
@@ -440,6 +441,7 @@ export default async function handler(
       await resend.emails.send({
         from: EMAIL_FROM,
         to: email.trim().toLowerCase(),
+        bcc: WHOLESALE_ORDER_BCC_EMAIL,
         replyTo: EMAIL_REPLY_TO,
         subject: emailSubject,
         html: emailHtml,

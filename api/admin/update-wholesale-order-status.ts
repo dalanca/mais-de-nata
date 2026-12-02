@@ -7,6 +7,7 @@ import {
   resend,
   EMAIL_FROM,
   EMAIL_REPLY_TO,
+  WHOLESALE_ORDER_BCC_EMAIL,
 } from '../../server/email/resend.js'
 
 import {
@@ -921,6 +922,8 @@ export default async function handler(
         to:
           updatedOrder.customer_email,
 
+        bcc: WHOLESALE_ORDER_BCC_EMAIL,
+
         replyTo: EMAIL_REPLY_TO,
 
         subject:
@@ -1405,6 +1408,8 @@ export default async function handler(
         to:
           updatedOrder.customer_email,
 
+        bcc: WHOLESALE_ORDER_BCC_EMAIL,
+
         replyTo: EMAIL_REPLY_TO,
 
         subject:
@@ -1664,6 +1669,8 @@ export default async function handler(
         to:
           updatedOrder.customer_email,
 
+        bcc: WHOLESALE_ORDER_BCC_EMAIL,
+
         replyTo: EMAIL_REPLY_TO,
 
         subject:
@@ -1834,6 +1841,7 @@ export default async function handler(
       } = await resend.emails.send({
         from: EMAIL_FROM,
         to: updatedOrder.customer_email,
+        bcc: WHOLESALE_ORDER_BCC_EMAIL,
         replyTo: EMAIL_REPLY_TO,
         subject,
         html,
